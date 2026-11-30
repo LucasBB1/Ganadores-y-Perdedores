@@ -4,6 +4,8 @@ Código de replicación del trabajo grupal del curso ICP5006 Medición y Anális
 
 **Autores:** Lucas Bottinelli Baltra, Matías Llorens Rubio y Benjamín Zúñiga Silva.
 
+El artículo final, con el formato de la Revista de Ciencia Política, está en `documento/`.
+
 ## Pregunta e hipótesis
 
 ¿En qué medida la posición electoral, socioeconómica, territorial y generacional de las personas explica su satisfacción con el funcionamiento de la democracia en Chile, y cómo evolucionaron esas brechas entre 2006 y 2026?
@@ -13,9 +15,11 @@ El trabajo extiende el marco de ganadores y perdedores (Anderson y Guillory, 199
 | Hipótesis | Expectativa |
 |---|---|
 | H1. Condición electoral | Quienes votaron por el presidente en ejercicio están más satisfechos que quienes votaron por otro candidato. |
-| H2. Posición socioeconómica | Las personas con menos educación e ingreso están menos satisfechas. |
+| H2a. Posición socioeconómica | A mayor nivel socioeconómico, mayor satisfacción. |
+| H2b. Nivel educacional | A mayor nivel educativo, mayor satisfacción. |
 | H3. Edad | Las personas mayores están más satisfechas que las jóvenes. |
-| H4. Acceso a la ciudadanía | Quienes viven en zonas rurales y fuera de la Región Metropolitana están menos satisfechos. |
+| H4. Territorio | Quienes viven en zonas urbanas y en la Región Metropolitana están más satisfechos que quienes viven en zonas rurales y en otras regiones. |
+| H5. Cambio temporal | Las brechas asociadas a H1-H4 se amplían entre 2006 y 2026. |
 
 ## Datos
 
@@ -65,6 +69,7 @@ En 2012 PN4 se aplicó a la mitad de la muestra. La ola 2026 proviene del archiv
 LAPOP_FINAL/
 ├── LAPOP_FINAL.Rproj
 ├── README.md
+├── documento/                artículo final (PDF)
 ├── .gitignore
 ├── data/
 │   ├── raw/                    bases originales de LAPOP (no versionadas)
@@ -82,19 +87,18 @@ LAPOP_FINAL/
     └── figures/
 ```
 
-## Correspondencia con el informe
+## Correspondencia con el artículo final
 
-| Informe | Archivo | Script |
+| Artículo | Archivo | Script |
 |---|---|---|
-| Figura 1. Olas y gobierno vigente | Hecha a mano, no se genera en este repositorio | |
-| Figura 2. Satisfacción nacional, 2006-2026 | `output/figures/f1_tendencia_nacional.png` | `03` |
-| Figura 3. Grupos seleccionados y promedio nacional | `output/figures/f2c_grupos_un_panel.png` | `03` |
-| Figura 4. Diferencia de cada grupo con el promedio nacional | `output/figures/f3_mapa_calor.png` | `03` |
-| Figura 5. Razones de odds por período | `output/figures/f5_coeficientes_periodo.png` | `05` |
-| Tabla 2. % satisfecho y casos válidos por ola | `output/tables/t1_olas.rds` y fila "Total" de `t2_satisfaccion_grupos.rds` | `02` |
-| Tabla 3. Modelos del período completo | `output/tables/t3_modelos.html` (columnas "2006-2026" y "2006-2023 con voto") | `04` |
-| Tabla 4. Probabilidades predichas | `output/tables/t5_probabilidades.rds` | `05` |
-| Tabla 5. Modelos por período y test de Wald | `output/tables/t3_modelos.html` (columnas por período) y `output/tables/t4_wald.rds` | `04`, `06` |
+| Figura 1. Satisfacción con la democracia en Chile, 2006-2026 | `output/figures/f1_tendencia_nacional.png` | `03` |
+| Figura 2. Satisfacción con la democracia por grupo, 2006-2026 | `output/figures/f2b_grupos.png` | `03` |
+| Figura 3. Diferencia de cada grupo con el promedio nacional de su ola | `output/figures/f3_mapa_calor.png` | `03` |
+| Figura 4. Razones de odds de estar satisfecho por período | `output/figures/f5_coeficientes_periodo.png` | `05` |
+| Tabla 1. Operacionalización de las variables | Hecha a mano, no se genera en este repositorio | |
+| Tabla 2. Modelos del período completo | `output/tables/t3_modelos.html` (columnas "2006-2026" y "2006-2023 con voto") | `04` |
+| Tabla 3. Probabilidades predichas | `output/tables/t5_probabilidades.rds` | `05` |
+| Tabla 4. Modelos por período y test de Wald | `output/tables/t3_modelos.html` (columnas por período) y `output/tables/t4_wald.rds` | `04`, `06` |
 
 
 Salidas adicionales que no aparecen en el informe:
@@ -103,6 +107,10 @@ Salidas adicionales que no aparecen en el informe:
 |---|---|
 | `output/tables/t2_satisfaccion_grupos.rds` | % satisfecho por grupo y ola (ponderado) |
 | `output/figures/f2_grupos.png` y `f2_*.png` | Satisfacción por grupo con intervalos como barras, en conjunto y por variable |
-| `output/figures/f2b_grupos.png` y `f2b_*.png` | Lo mismo, con intervalos como bandas |
-| `output/figures/f4_probabilidades.png` | Versión gráfica de la Tabla 4 |
+| `output/figures/f2b_*.png` | Satisfacción por grupo con intervalos como bandas, por variable |
+| `output/figures/f2c_grupos_un_panel.png` | Grupos seleccionados y promedio nacional en un solo panel |
+| `output/figures/f4_probabilidades.png` | Versión gráfica de la Tabla 3 |
 
+## Créditos de los datos
+
+These data were supplied by LAPOP Lab at Vanderbilt University, which takes no responsibility for any interpretation of the data.
